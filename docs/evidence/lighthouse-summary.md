@@ -29,6 +29,10 @@ Fix (by me): a 3-line synchronous `js/early.js` in `<head>` adds the `js` class 
 | --- | --- | --- | --- | --- | --- |
 | Mobile (twice) | 100 | 100 | 100 | 0 | none (55/55) |
 | Desktop | 100 | 100 | 100 | 0 | none (55/55) |
+| Mobile, `?lang=kk` | 100 | 100 | 100 | 0 | none (55/55) |
+| Mobile, `?lang=ru` | 100 | 100 | 100 | 0 | none (55/55) |
+
+Runs 1–2 and the first lines of run 3 used `?lang=en`; the last two rows cover AC-17 "in each language".
 
 ## Performance trace (Chrome DevTools, 375×812 mobile, Slow 4G, CPU ×4, cache disabled)
 
