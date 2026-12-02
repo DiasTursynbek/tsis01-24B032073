@@ -17,6 +17,7 @@
     "InfinityFree free plan shows its own JavaScript bot-check page before the first visit, so tools without JavaScript (curl) cannot read the site",
     "Kazakh and Russian texts are applied by JavaScript; without JavaScript the page is shown in English",
     "Date-dependent texts (current semester, next semester) are correct for December 2026 and must be updated in January 2027",
-    "No contact form: visitors contact me through GitHub or LinkedIn"
+    "No contact form: visitors contact me through GitHub or LinkedIn",
+    "LinkedIn shows a sign-up wall instead of the profile to visitors who are not logged in to LinkedIn"
   ]
 }

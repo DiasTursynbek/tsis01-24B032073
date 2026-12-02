@@ -1,0 +1,32 @@
+# Link and resource check on the deployed site — 2026-12-02 14:25 (UTC+5)
+
+## Internal (Chrome DevTools, normal Chrome after the host's bot check, page https://24b032073.free.nf/?lang=en)
+fetch(..., {cache: 'no-store'}) from the page:
+200 /
+200 /index.html
+200 /404.html
+200 /css/styles.css
+200 /js/early.js
+200 /js/main.js
+200 /favicon.svg
+200 /i18n/kk.json
+200 /i18n/ru.json
+200 /i18n/en.json
+In-page anchors: 11 links to #ids, every target exists (0 missing). Resources over http://: none.
+404.html links only to / , /css/styles.css and /favicon.svg (all 200 above).
+
+## External (curl -L with a browser User-Agent)
+200 https://github.com/DiasTursynbek
+200 https://github.com/DiasTursynbek/smart-campus-practice13
+200 https://github.com/DiasTursynbek/student-event-organizer-a6
+200 https://github.com/DiasTursynbek/tsis01-24B032073
+999 https://www.linkedin.com/in/dias-tursynbek-0a5185383
+
+LinkedIn re-checked in a fresh (logged-out) Chrome profile: the profile URL answers 999 and LinkedIn
+redirects to its sign-up wall (/authwall, status 200). Anonymous visitors therefore cannot see the
+profile; this is LinkedIn's policy for logged-out visitors, not a broken link. Recorded as FAIL for AC-15
+and as a known limitation; a logged-in visitor reaches the profile.
+
+## Repository (anonymous, no token)
+GET https://api.github.com/repos/DiasTursynbek/tsis01-24B032073 -> private=false, visibility=public
+GET https://raw.githubusercontent.com/DiasTursynbek/tsis01-24B032073/main/README.md -> 200

@@ -59,7 +59,7 @@ Media and other external items:
 | Copyright (photos, icons, fonts, templates) | Low / medium | No photos, own SVG icons, system fonts, no copied templates; `LICENSES.md` lists every item |
 | False or inflated claims | Medium / high | Every statement maps to a fact in my CV or my answers; AI-generated text was edited to remove exaggerations ("expert", "leading"); achievements are worded exactly ("Honorable Mention", "participant") |
 | Bias or tone in AI-generated text | Medium / medium | AI drafts were rewritten in plain first-person language; Kazakh and Russian translations reviewed by me so they do not sound machine-made or overly formal |
-| Account security (GitHub, InfinityFree, e-mail) | Low / high | Two-factor authentication on GitHub (enabled); a separate strong password for InfinityFree; no credentials in the repository, documents or screenshots |
+| Account security (GitHub, InfinityFree, e-mail) | Low / high | Two-factor authentication on GitHub (enabled); InfinityFree is accessed only through Google sign-in (no separate hosting password); no credentials in the repository, documents or screenshots |
 | Third-party tracking | Low / medium | No analytics, cookies, external scripts or fonts; only `localStorage` for the language choice |
 
 ## Contact method

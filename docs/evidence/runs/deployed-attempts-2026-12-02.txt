@@ -20,3 +20,6 @@ DNS evidence (12:57):
   curl --resolve …:185.27.134.149 -> the bot-check page, then the site
 => during the first hours some resolvers/caches still return the old address; the failures are hosting
    propagation, not defects of the site. The deployed run is repeated after propagation (see docs/06_deployment.md).
+
+14:18  13 passed, 2 failed        B-10, B-13          the page was neither the site nor the bot check (no data-section,
+                                                      no /aes.js); B-15 saw 1 request instead of the site's resources

@@ -1,0 +1,6 @@
+# Keyboard activation of the language buttons — https://24b032073.free.nf — 2026-12-02 14:28 (UTC+5)
+# Chrome DevTools: focus moved to the button, then a real key press (Input.dispatchKeyEvent), no mouse.
+start: ?lang=en, html lang=en
+focus lang-kk, press Enter -> html lang=kk (URL ?lang=kk)
+focus lang-ru, press Space -> html lang=ru, title "Dias Tursynbek — студент KBTU, информаци…"
+Reaching the buttons with Tab and the visible focus ring are covered by B-10 (run 6: outline solid 3px).
