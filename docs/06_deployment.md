@@ -7,7 +7,7 @@
 | InfinityFree (free plan, free subdomain on `free.nf`) | the website (`src/` uploaded to `htdocs`) | yes, Let's Encrypt certificate for `*.free.nf`; `.htaccess` redirects `http://` to `https://` | free; nothing was bought |
 | GitHub | public source repository and release tag | yes | free |
 
-The InfinityFree account was created with Google sign-in. No hosting login, password or FTP data is stored in this repository.
+The InfinityFree account was created with Google sign-in (Google two-factor authentication enabled). No hosting login, password or FTP data is stored in this repository.
 
 ## Public URL
 
