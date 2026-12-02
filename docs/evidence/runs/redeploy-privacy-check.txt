@@ -1,0 +1,5 @@
+# Live privacy text after the re-upload — https://24b032073.free.nf — 2026-12-02 16:31 (UTC+5)
+# Chrome DevTools, real clicks on the language buttons; text of [data-i18n="priv_1"]
+kk: Бұл сайттың өзі жеке деректерді жинамайды, cookie файлдарын орнатпайды және аналитиканы қолданбайды. Тегін хостинг-провайдер боттардан қорғау үшін бір техникалық cookie (__test) орнатады және стандартты сервер журналдарын сақтауы мүмкін.
+ru: Сам сайт не собирает персональные данные, не устанавливает cookie и не использует аналитику. Бесплатный хостинг-провайдер устанавливает один технический cookie (__test) для защиты от ботов и может вести стандартные журналы сервера.
+en: This site itself collects no personal data, sets no cookies and uses no analytics. The free hosting provider sets one technical cookie (__test) for its bot protection and may keep standard server logs.

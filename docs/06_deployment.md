@@ -26,7 +26,8 @@ Steps (also in `README.md`):
 1. Created the free hosting account and the subdomain `24b032073.free.nf`.
 2. The first upload through the File Manager put every file into one folder and skipped the hidden `.htaccess`. I zipped `src/` and used "Upload & Unzip" in `htdocs`, so `css/`, `js/`, `i18n/` and `.htaccess` are in place.
 3. After seeing the host's 30-day cache header I added the `Cache-Control: no-cache` rule to `.htaccess` and uploaded it again.
-4. Checked the site in Chrome and ran the automated and manual checks below.
+4. After the final audit (same day) I uploaded `index.html` and `i18n/*.json` again with the corrected privacy text, which now discloses the host's bot-check cookie; checked live in all three languages (`docs/evidence/runs/redeploy-privacy-check.txt`).
+5. Checked the site in Chrome and ran the automated and manual checks below.
 
 ## Screenshots
 
