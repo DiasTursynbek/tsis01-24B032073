@@ -1,6 +1,6 @@
 # Manual user test — checklist
 
-Moderator: Dias Tursynbek. Tester: one classmate (named only as "Tester 1" — no names or photos of other people are published).
+Moderator: Dias Tursynbek. Tester: one friend (named only as "Tester 1" — no names or photos of other people are published).
 The tester uses their own phone on the deployed HTTPS site and, for task 8, a laptop. The moderator reads each task aloud, does not help, and writes down what actually happened, how long it took and the tester's words.
 Results are recorded in `results.md` in this folder and in `docs/tests.csv` (rows M-01 … M-09).
 

@@ -37,14 +37,15 @@ Steps (also in `README.md`):
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| HTTPS and certificate | valid Let's Encrypt certificate for `*.free.nf`; `http://` redirects to `https://`; no resource over http (B-15) | `docs/evidence/deployment-headers.txt`, `runs/deployed-1418-results.json` |
+| HTTPS and certificate | valid Let's Encrypt certificate for `*.free.nf`; `http://` redirects to `https://`; no resource over http (B-15) | `docs/evidence/deployment-headers.txt`, `runs/deployed-1502-results.json` |
 | Security headers (review finding R-14) | CSP, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options` present, so the host runs `mod_headers` | `docs/evidence/deployment-headers.txt` |
 | Cache | before the fix the host sent `max-age=2592000` (30 days) for the page; after the `.htaccess` rule `no-cache` for html/css/js/json/svg | `docs/evidence/deployment-headers.txt` |
 | Files and links | all 10 site files return 200; 11 in-page anchors have targets; 4 GitHub links 200; LinkedIn shows its sign-up wall to logged-out visitors (FAIL, see limitations) | `docs/evidence/runs/link-check-deployed.txt` |
-| Custom 404 page | `/does-not-exist` returns status 404 with my page (B-14) | `runs/deployed-1418-results.json` |
+| Custom 404 page | `/does-not-exist` returns status 404 with my page (B-14) | `runs/deployed-1502-results.json` |
 | Keyboard | language buttons switch with Enter and Space on the live site | `runs/keyboard-activation-deployed.txt` |
-| Browser tests B-01 … B-15 | between 8 and 14 of 15 passed per run on launch day; every failure was a host page (bot check, "DNS Resolution Error", "404 Not Found nginx") instead of the site; every test passed against the real site at least once | `runs/deployed-attempts-2026-12-02.txt` |
+| Browser tests B-01 … B-15 | **15/15 passed at 15:02.** Earlier runs on launch day passed 8–14 of 15; every failure was a host page (bot check, "DNS Resolution Error", "404 Not Found nginx") instead of the site | `runs/deployed-1502-results.json`, `runs/deployed-attempts-2026-12-02.txt`, `auto-deployed/` |
 | Repository | public without login, README with deploy steps | `runs/link-check-deployed.txt` |
+| Manual test | a friend on an iPhone 15 Pro (Safari) and a Windows laptop (Chrome): all 9 tasks passed, no remarks | `docs/evidence/manual-test/results.md` |
 
 ## Hosting limitations
 

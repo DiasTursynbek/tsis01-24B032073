@@ -1,8 +1,9 @@
 URL: https://24b032073.free.nf
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required (the site has no login)
 Known limitations:
 - InfinityFree free plan shows its own JavaScript bot-check page before the first visit; browsers pass it automatically, tools without JavaScript (curl) cannot read the site.
 - Kazakh and Russian texts are applied by JavaScript; without JavaScript the page is shown in English.
 - Date-dependent texts (current semester, next semester) are correct for December 2026 and must be updated in January 2027.
 - No contact form: contact is through GitHub or LinkedIn.
+- LinkedIn shows a sign-up wall instead of the profile to visitors who are not logged in to LinkedIn.
