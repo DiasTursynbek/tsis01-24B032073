@@ -5,10 +5,10 @@
 The site is one page, `src/index.html`, with eight anchored sections (each marked with `data-section`) and a separate `404.html` error page.
 
 - Sitemap: `diagrams/sitemap.mmd` (source) → `diagrams/sitemap.png`
-- Desktop wireframe (≥ 900 px): `diagrams/wireframe-desktop.svg` → `diagrams/wireframe-desktop.png`
+- Desktop wireframe (≥ 1200 px; the two-column grid starts at 900 px): `diagrams/wireframe-desktop.svg` → `diagrams/wireframe-desktop.png`
 - Mobile wireframe (375 px): `diagrams/wireframe-mobile.svg` → `diagrams/wireframe-mobile.png`
 
-Desktop: sticky header with name, section navigation and the three language buttons; intro across the full width; education and plans side by side; subjects with the filter; activities, projects and skills in a three-column grid; contact and privacy side by side; footer.
+Desktop (≥ 1200 px): sticky header with name, section navigation and the three language buttons; intro across the full width; education and plans side by side; subjects with the filter; activities, projects and skills in a three-column grid; contact and privacy side by side; footer.
 Mobile: header with monogram, language buttons and a menu button (`data-testid="menu"`); all blocks in one column; touch targets of at least 44 px; no horizontal scrolling at 375 px.
 
 ## UML diagrams
@@ -28,6 +28,7 @@ A static front-end, no backend and no build step:
 | --- | --- |
 | `index.html` | Semantic structure (`header`, `nav`, `main`, eight `section`s, `footer`); English text is written in the HTML as a fallback; every translatable node has a `data-i18n` key |
 | `css/styles.css` | Presentation only: custom properties (colours, spacing), responsive grid, light/dark theme from `prefers-color-scheme`, focus styles, `prefers-reduced-motion` |
+| `js/early.js` | Three lines loaded synchronously in `<head>`: adds the `js` class before the first paint, so the mobile menu starts collapsed without a layout shift (found by Lighthouse, CLS 0.463 → 0) |
 | `js/main.js` | Behaviour: language controller, mobile menu, subjects filter with localized validation, reveal-on-scroll animations |
 | `i18n/kk.json`, `i18n/ru.json`, `i18n/en.json` | All texts per language with identical keys (content separated from presentation) |
 | `404.html` | Friendly error page with links back in three languages |
@@ -39,7 +40,7 @@ The page is fully readable in English without JavaScript; JavaScript adds langua
 ## Navigation
 
 - Header navigation with anchor links to the eight sections; the current section is highlighted while scrolling.
-- On screens below 900 px the links collapse behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`); the language buttons stay visible in the header, so they are reachable on every screen.
+- On screens below 1200 px the links collapse behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`); the language buttons stay visible in the header, so they are reachable on every screen.
 - A "Skip to content" link is the first focusable element; the menu closes after a link is chosen and with the Escape key.
 
 ## Language switching

@@ -12,7 +12,7 @@
   var LANG_BUTTON_PREFIX_LENGTH = 'lang-'.length;
   var NOTICE_TIMEOUT_MS = 6000;              // how long the "language not loaded" notice stays
   var FILTER_MIN_CHARS = 2;                  // shortest accepted filter query
-  var WIDE_QUERY = '(min-width: 900px)';     // keep in sync with the desktop breakpoint in styles.css
+  var WIDE_QUERY = '(min-width: 1200px)';    // keep in sync with the header breakpoint in styles.css
   var REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
   var REVEAL_OPTIONS = { threshold: 0.05, rootMargin: '0px 0px -5% 0px' };
   var REVEAL_FALLBACK_MS = 1500;             // show everything after this time even if not scrolled to

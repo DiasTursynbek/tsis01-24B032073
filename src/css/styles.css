@@ -6,9 +6,10 @@
    3. Layout (container, header, page grid, panels, footer)
    4. Components (buttons, navigation, lists, cards, filter, badges, chips, notice, 404)
    5. Utilities (sr-only, skip-link)
-   6. Media queries (motion, 600 px, 900 px, print)
+   6. Media queries (motion, 600 px, 900 px, 1200 px, print)
 
-   Breakpoints: 600 px (brand name), 900 px (desktop; keep in sync with WIDE_QUERY in js/main.js). */
+   Breakpoints: 600 px (brand name), 900 px (two-column page grid), 1200 px (full header navigation;
+   keep in sync with WIDE_QUERY in js/main.js). */
 
 /* ==========================================================================
    1. Tokens
@@ -130,6 +131,8 @@ a:hover { color: var(--accent-hover); }
   font-weight: 700;
 }
 .brand:hover { color: var(--text); }
+/* Brand and language buttons never shrink or wrap (Russian/Kazakh nav labels are long). */
+.brand, .lang-switch { flex-shrink: 0; white-space: nowrap; }
 
 .monogram {
   display: inline-grid;
@@ -281,8 +284,8 @@ a:hover { color: var(--accent-hover); }
 /* Collapsible only when JS is available */
 .js .site-nav:not(.open) { display: none; }
 
-/* Below 900 px the open menu must fit the viewport: header row is 3.75 rem + 1 px border */
-@media (max-width: 899.98px) {
+/* Below 1200 px the open menu must fit the viewport: header row is 3.75 rem + 1 px border */
+@media (max-width: 1199.98px) {
   .site-nav {
     max-height: calc(100vh - 4rem);
     max-height: calc(100dvh - 4rem);
@@ -417,18 +420,10 @@ a:hover { color: var(--accent-hover); }
   .brand-name { display: inline; }
 }
 
-/* ---------- 900 px and up (desktop) ---------- */
+/* ---------- 900 px and up: two-column page grid ---------- */
 @media (min-width: 900px) {
   html { scroll-padding-top: 6rem; }
   h1 { font-size: 2.5rem; }
-
-  .header-inner { flex-wrap: nowrap; gap: .75rem; }
-  .brand { order: 1; margin-right: 0; }
-  .lang-switch { order: 3; }
-  .menu-btn, .js .menu-btn { display: none; }
-  .site-nav, .js .site-nav:not(.open) { display: block; flex: 1 1 auto; order: 2; }
-  .site-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; padding: 0; }
-  .site-nav a { padding: 0 .5rem; font-size: .9rem; }
 
   .page-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -456,6 +451,19 @@ a:hover { color: var(--accent-hover); }
 
   .activity-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .card-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- 1200 px and up: full header navigation ----------
+   The Russian labels need about 760 px in one row, so the menu button is used below 1200 px
+   (keep in sync with WIDE_QUERY in js/main.js). */
+@media (min-width: 1200px) {
+  .header-inner { flex-wrap: nowrap; gap: .75rem; }
+  .brand { order: 1; margin-right: 0; }
+  .lang-switch { order: 3; }
+  .menu-btn, .js .menu-btn { display: none; }
+  .site-nav, .js .site-nav:not(.open) { display: block; flex: 1 1 auto; order: 2; }
+  .site-nav ul { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0; padding: 0; }
+  .site-nav a { padding: 0 .4rem; font-size: .9rem; white-space: nowrap; }
 }
 
 /* ---------- Print ---------- */
