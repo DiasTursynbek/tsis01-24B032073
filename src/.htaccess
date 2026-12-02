@@ -13,6 +13,10 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # The host sends max-age=2592000 (30 days) by default; revalidate site files so updates are seen at once
+  <FilesMatch "\.(html|css|js|json|svg)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
 
 AddDefaultCharset UTF-8

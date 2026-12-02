@@ -1,0 +1,27 @@
+# Live response headers — https://24b032073.free.nf/ — 2026-12-02 07:54 UTC (12:54 UTC+5)
+# Captured in Chrome DevTools (Network panel) after the browser passed InfinityFree's bot check.
+# The __test cookie value set by the host is omitted.
+
+GET https://24b032073.free.nf/?lang=ru  -> 200
+cache-control: no-cache
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+content-type: text/html; charset=UTF-8
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+server: openresty
+content-encoding: br
+
+GET https://24b032073.free.nf/i18n/ru.json  -> 200
+cache-control: no-cache
+content-type: application/json
+(same security headers as above)
+
+Before the .htaccess update at 12:52 the host sent "cache-control: max-age=2592000, public, proxy-revalidate"
+for the HTML page (30 days), so a later redeploy could stay invisible to returning visitors; the
+FilesMatch rule in src/.htaccess now sends "no-cache" (revalidate with ETag) for html/css/js/json/svg.
+
+# curl (no JavaScript) sees only the host's bot-check page:
+$ curl -sS -A "Mozilla/5.0" https://24b032073.free.nf/
+<html><body><script type="text/javascript" src="/aes.js" ></script><script>function toNumbers(d){...
+  -> sets the __test cookie and redirects to the same URL with "&i=1"; ssl_verify_result=0 (valid certificate)

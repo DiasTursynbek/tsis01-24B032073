@@ -118,12 +118,28 @@ class Page {
     const r = await this.send('Page.navigate', { url });
     if (r.errorText) throw new Error(`navigation to ${url} failed: ${r.errorText}`);
     await loaded;
+    await this.passHostChallenge();
+  }
+
+  // Owner addition (deployment): InfinityFree's free plan first serves a bot-check page (/aes.js) that sets a
+  // cookie and redirects to the same URL. A real browser passes it automatically; the tests wait for that
+  // redirect so they check the real site and not the bot-check page. Nothing on the site itself is skipped.
+  async passHostChallenge() {
+    for (let i = 0; i < 3; i++) {
+      let challenge = false;
+      try {
+        challenge = await this.eval(() => !!document.querySelector('script[src="/aes.js"]') && !document.querySelector('[data-section]'));
+      } catch { challenge = true; /* context replaced by the redirect */ }
+      if (!challenge) return;
+      try { await this.waitEvent('Page.loadEventFired', 20000); } catch { /* checked again below */ }
+    }
   }
 
   async reload() {
     const loaded = this.waitEvent('Page.loadEventFired');
     await this.send('Page.reload', {});
     await loaded;
+    await this.passHostChallenge();
   }
 
   async eval(fn, ...args) {
