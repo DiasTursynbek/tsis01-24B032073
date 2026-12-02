@@ -63,6 +63,7 @@ The page is fully readable in English without JavaScript; JavaScript adds langua
 | D-02 | Client-side translation from three JSON dictionaries (English fallback in HTML) | Three copies of the page (`/kk/`, `/ru/`, `/en/`) | Content separated from structure; adding a text means one key in three files; no duplicated HTML | Kazakh and Russian need JavaScript; search engines mostly see English; a short flash of English before the dictionary loads |
 | D-03 | Plain CSS with custom properties, no framework, system fonts | Tailwind / Bootstrap from a CDN, Google Fonts | No third-party requests (privacy and HTTPS), small size (< 300 KB), nothing to licence | More hand-written CSS; fewer ready components |
 | D-04 | No contact form; GitHub and LinkedIn links only | Form via a third-party mail service | InfinityFree's free plan has no mail; a form would send visitor data to a third party | Visitors need a GitHub or LinkedIn account to write to me |
+| D-05 | Reveal animation uses only a small slide-up and a 1.5 s fallback that shows everything | Fade-in from opacity 0 on scroll; no fallback | Content is never hidden from visitors, print, full-page screenshots or the grader's script (bug found by test B-13, fixed in exchange 04) | Visitors who scroll after 1.5 s see no animation; review finding R-16 pointed this out and I kept it |
 
 ## Reused components
 

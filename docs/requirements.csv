@@ -6,7 +6,7 @@ FR-04,FR,,"Header navigation with section anchors; on mobile a collapsible menu 
 FR-05,FR,,"Education section: KBTU BSc Information Systems Sep 2024 - Jun 2028 expected, 5th semester; Maximum School Shymkent 2024",high,1
 FR-06,FR,,"Subjects grouped by semester (3, 4, Fall 2026 in progress) with status and no grades",high,1
 FR-07,FR,,"Activities: achievements, experience, Tech Orda, olympiads and hackathons, skills and languages",high,1
-FR-08,FR,,"Project cards with title, description and stack; links only to approved public GitHub URLs (Radiogram is described in text only, without a link)",medium,1
+FR-08,FR,,"Project cards with title and description, plus the technology stack where it is verified; links only to approved public GitHub URLs (Radiogram is described in text only, without a link)",medium,1
 FR-09,FR,,"Plans section: ML electives, Tech Orda Apr 2027, graduation 2028, AI/ML engineer career",medium,1
 FR-10,FR,,"Contact section with GitHub and LinkedIn links only, opened with rel noopener noreferrer",high,1
 FR-11,FR,,"Privacy statement in three languages: no data collected, only language preference stored locally, no private data published",high,1
@@ -35,11 +35,11 @@ US-10,US,FR-04,"As a keyboard or screen-reader user I want accessible navigation
 US-11,US,FR-12,"As a visitor I want to filter subjects so that I can find a topic quickly",medium,2
 US-12,US,FR-13,"As a motion-sensitive visitor I want reduced animation so that the site is comfortable",low,2
 US-13,US,FR-14,"As the owner I want a public repo and a live HTTPS site so that the course can verify my work",high,1
-AC-01,AC,US-01,"Given any main page, when it loads, then lang-kk, lang-ru and lang-en buttons are present and visible (inside the menu on mobile)",high,1
+AC-01,AC,US-01,"Given any main page on any viewport, when it loads, then lang-kk, lang-ru and lang-en buttons are present and visible in the header",high,1
 AC-02,AC,US-01,"Given the page in English, when I click lang-kk or lang-ru, then html lang becomes kk or ru and title, meta description, navigation, buttons, section text and validation messages are in that language with no raw keys visible",high,1
 AC-03,AC,US-01,"Given I chose Russian, when I reload the page, then it opens in Russian",medium,2
 AC-04,AC,US-02,"Given a 375 px viewport, when the page loads, then scrollWidth is at most 375",high,1
-AC-05,AC,US-02,"Given 375 px with the menu closed, when I tap the menu button, then navigation and language buttons appear and tapping a link closes the menu and scrolls to the section",high,1
+AC-05,AC,US-02,"Given 375 px with the menu closed, when I tap the menu button, then the navigation appears (language buttons stay visible in the header) and tapping a link closes the menu and moves to the section",high,1
 AC-06,AC,US-03,"Given the education section, when I read it in any language, then it shows KBTU, BSc Information Systems, Sep 2024 - Jun 2028 expected, and Maximum School Shymkent 2024",high,1
 AC-07,AC,US-04,"Given the subjects section, when it renders, then semester 3, semester 4 and Fall 2026 in progress are listed with statuses and no grade values appear",high,1
 AC-08,AC,US-05,"Given the activities section, when it renders, then it lists the ICPC 2025 Honorable Mention, Decentrathon 5.0 and 6.0, the three roles plus tutoring, and Tech Orda, all with dates",high,1

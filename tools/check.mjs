@@ -203,9 +203,11 @@ run('S-04', () => {
     ['international phone number', /(?<![\w/.])(?:\+|00)\d{1,3}[\s\-().]*\(?\d{2,4}\)?(?:[\s\-.]*\d{2,4}){2,4}(?!\d)/g],
     ['bracketed phone number', /\(\d{3}\)[\s.-]*\d{3}[\s.-]*\d{4}\b/g],
     ['embedded image data', new RegExp('data:' + 'image/[a-z0-9.+-]+[;,]', 'gi')],
-    ['api key assignment', /\bapi[_-]?key\b["']?\s*[:=]/gi],
-    ['secret assignment', /\b(?:client_)?secret\w*["']?\s*[:=]\s*["']?\S/gi],
-    ['password assignment', /\bpassword["']?\s*[:=]/gi],
+    // Owner correction: an assignment is only reported when a value follows (at least 6 characters), so documentation
+    // that quotes the pattern itself (e.g. the AI exchange logs: "password=") is not a false positive.
+    ['api key assignment', /\bapi[_-]?key\b["']?\s*[:=]\s*["']?[A-Za-z0-9_\-+/.]{6,}/gi],
+    ['secret assignment', /\b(?:client_)?secret\w*["']?\s*[:=]\s*["']?[A-Za-z0-9_\-+/.]{6,}/gi],
+    ['password assignment', /\bpassword["']?\s*[:=]\s*["']?[^\s"'`,;)]{6,}/gi],
     ['GitHub token', /\bgh[pousr]_[A-Za-z0-9]{20,}/g],
     ['sk- token', /\bsk-[A-Za-z0-9_-]{20,}/g],
     ['private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/g],
@@ -218,6 +220,9 @@ run('S-04', () => {
     const text = read(f);
     for (const [name, re] of rules) {
       for (const m of text.matchAll(re)) {
+        // NANP 555-0100…0199 numbers are reserved for fiction/examples (used as a test example in ai/exchange-06.md).
+        // "(123) 456-7890" is the textbook placeholder quoted in ai/exchange-07.md.
+        if (name.includes('phone') && (/555[\s\-.]*01\d\d/.test(m[0]) || /123\)?[\s.-]*456[\s.-]*7890/.test(m[0]))) continue;
         const shown = m[0].length > 30 ? m[0].slice(0, 12) + '…' : m[0];
         problems.push(`${rel(f)}:${lineOf(text, m.index)} ${name} "${shown}"`);
       }

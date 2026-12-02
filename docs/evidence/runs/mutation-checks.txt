@@ -2,3 +2,6 @@
 S-03 FAIL src/index.html:12 third-party resource https://cdn.example.com/x.js
 ## mutation B: unused key zz_unused in all dictionaries
 S-01 FAIL dictionary keys used neither by index.html nor by main.js [zz_unused]
+## mutation C (2026-12-02, after my S-04 correction): docs/leak.md with a password, an API key and a Kazakhstan phone number
+S-04 FAIL docs/leak.md:3 phone number "+7 701 *** ** **"; docs/leak.md:3 international phone number "+7 701 *** ** **"; docs/leak.md:2 api key assignment (value masked); docs/leak.md:1 password assignment (value masked)
+(fake values masked with * in this log so the log itself does not trigger S-04; the temporary copy of the repository was deleted afterwards; quoted patterns in ai/exchange-*.md and the reserved example numbers 555-01xx / (123) 456-7890 are not reported)

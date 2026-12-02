@@ -1,0 +1,30 @@
+# Run 5 — 2026-12-02 12:00, local server, after R-19 (new-tab text) and my S-04 correction
+$ node tools/check.mjs
+S-01 PASS 128 keys in each of kk/ru/en, 125 keys used in index.html
+S-02 PASS 8 sections, 4 markers, charset, viewport, title ok; 0 img
+S-03 PASS 9 files scanned, 7 external links
+S-04 PASS 62 text files scanned in the whole repository (without .git, node_modules)
+S-05 PASS src/ is 79.4 KB (limit 300 KB)
+
+5/5 checks passed
+
+$ BASE_URL=http://localhost:8090 node tools/browser-tests.mjs
+BASE_URL=http://localhost:8090  Chrome: Chrome/158.0.8127.91
+
+B-01 (AC-01) PASS - OK lang-kk [exists=true visible=true]; OK lang-ru [exists=true visible=true]; OK lang-en [exists=true visible=true]
+B-02 (AC-02) PASS - OK kk: meta description from dictionary; OK kk: every data-i18n / data-i18n-attr node equals the dictionary [134 nodes ok]; OK kk: html lang [kk]; OK kk: title from dictionary [Dias Tursynbek — KBTU ақпараттық жүйелер...
+B-03 (AC-03) PASS - OK ru after reload [lang=ru, url=/?lang=ru]; OK ru on clean URL (localStorage) [ru from localStorage on a clean URL]; OK ?lang=kk [lang=kk]
+B-04 (AC-04) PASS - OK kk: scrollWidth [scrollWidth=375, body=375, innerWidth=375]; OK ru: scrollWidth [scrollWidth=375, body=375, innerWidth=375]; OK en: scrollWidth [scrollWidth=375, body=375, innerWidth=375]
+B-05 (AC-05) PASS - OK initial: menu visible, nav hidden [{"btn":true,"nav":false,"exp":"false"}]; OK after click: nav visible, aria-expanded=true [{"btn":true,"nav":true,"exp":"true"}]; OK after link click: menu closed [{"btn":true,"nav...
+B-06 (AC-06, AC-07) PASS - OK kk: education KBTU + Maximum School; OK kk: KBTU dates and school year from dictionary [2024 ж. қыркүйек – 2028 ж. маусым (күтілуде) | 2024 жылы бітірдім]; OK kk: three semester groups [3 groups]; OK kk: semester t...
+B-07 (AC-08, AC-09) PASS - OK kk: four experience titles and dates [4 titles + 4 dates]; OK kk: ICPC; OK kk: Decentrathon 5.0 and 6.0; OK kk: Tech Orda; OK ru: four experience titles and dates [4 titles + 4 dates]; OK ru: ICPC; OK ru: Decentrat...
+B-08 (AC-10, AC-11) PASS - OK kk: no @, mailto: or tel: [at=false mailto=0 tel=0]; OK kk: privacy mentions localStorage; OK ru: no @, mailto: or tel: [at=false mailto=0 tel=0]; OK ru: privacy mentions localStorage; OK exactly 2 links: GitHub + ...
+B-09 (AC-13, AC-14) PASS - OK one element per data-section [8 sections, each once]; OK charset utf-8 [meta=true UTF-8]; OK viewport meta; OK title not empty [Dias Tursynbek — Information Systems stu]; OK every img has alt [0 img, 0 without alt]...
+B-10 (AC-16) PASS - OK first Tab = skip link [A.skip-link href=#main]; OK skip link focus style [outline=solid 3px]; OK lang-kk: focusable + visible focus [tabIndex=0 outline=solid 3px]; OK lang-ru: focusable + visible focus [tabIndex=0 ...
+B-11 (AC-18, AC-19) PASS - OK en: message for 1 character ["Please enter at least 2 characters." aria-invalid=true]; OK ru: visible message re-rendered in Russian ["Введите не менее 2 символов."]; OK ru: message for 1 character ["Введите не мен...
+B-12 (AC-20) PASS - OK reduced motion emulation active [true]; OK every section opacity 1, no transition/animation [8 sections ok after scrolling to y=2894]; OK no smooth scrolling [scroll-behavior=auto]
+B-13 (extra (visibility)) PASS - OK sections never at opacity 0 before waiting [8 sections, min opacity > 0]; OK sections fully shown after 2.5 s without scrolling [8 sections opacity 1, visibility visible, transform none]
+B-14 (extra (error handling)) PASS - OK status recorded (local server) [status=404; text="Error response Error code: 404 Message: File not found. Erro"]
+B-15 (AC-21) SKIP - BASE_URL is not https
+
+14 passed, 0 failed, 1 skipped. Results: docs/evidence/auto/results.json

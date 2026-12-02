@@ -40,7 +40,8 @@ Media and other external items:
 | Internal details of employers' products (code, clients, data) | Omitted | Confidential; only my role and public product names |
 | GitHub and LinkedIn profiles | Public | Professional contact method |
 | E-mail address, phone number | Omitted | Avoid spam and unnecessary personal data |
-| Home address, date of birth, ID number, Student ID | Omitted (Student ID appears only in the repository name required by the course) | Private identifiers |
+| Home address, date of birth, national ID number | Omitted | Private identifiers |
+| Student ID (24B032073) | Public only as part of the repository URL `tsis01-24B032073`, which the course requires; the site links to that repository in the footer. It is not shown as text anywhere else | Required by the submission guide; decision recorded after review finding R-01 |
 | Photos of me | Omitted | My choice; no authenticated area exists |
 | Names or photos of teammates, classmates, students I tutored | Omitted | No permission requested; not needed |
 
