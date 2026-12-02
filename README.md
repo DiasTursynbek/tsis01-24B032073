@@ -64,7 +64,7 @@ Deploy steps (InfinityFree):
 | `docs/07_reflection.md`, `08_checkpoints.md` | Reflection; supervision checkpoints (none were held) |
 | `docs/evidence/` | Initial prompt and first output, test runs, screenshots, Lighthouse summary, manual test |
 | `ai/exchange-01.md` … `exchange-07.md` | Every AI exchange: exact prompt, complete response, what I used and changed |
-| `tools/` | `check.mjs` and `browser-tests.mjs` |
+| `tools/` | `check.mjs`, `browser-tests.mjs` (tests) and `build-pdfs.py` (builds the two PDFs from the Markdown and CSV files) |
 | `submission/` | Report and AI evidence PDFs, source and demo notes, presentation |
 | `AGENTS.md`, `CLAUDE.md` | Instructions for AI coding agents |
 | `LICENSES.md` | Licences of reused items (none in the website) |
