@@ -126,8 +126,5 @@
   "priv_2": "Only your chosen language is saved in your browser (localStorage). It never leaves your device.",
   "priv_3": "I do not publish my phone number, e-mail address, home address, grades, documents or photos.",
   "foot_source": "Source code of this site on GitHub",
-  "notice_error": "The language could not be loaded. The current language is kept.",
-  "nf_title": "Page not found",
-  "nf_text": "This page does not exist or has been moved.",
-  "nf_home": "Back to the home page"
+  "notice_error": "The language could not be loaded. The current language is kept."
 }
