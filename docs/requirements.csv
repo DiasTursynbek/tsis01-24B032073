@@ -1,1 +1,59 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Single page with exactly one block per data-section value: intro, education, subjects, activities, projects, plans, contact, privacy",high,1
+FR-02,FR,,"Language buttons data-testid lang-kk, lang-ru, lang-en in the header; switching updates all text, html lang, title and meta description",high,1
+FR-03,FR,,"Persist language in localStorage and ?lang= parameter; default from browser language with fallback to English",medium,2
+FR-04,FR,,"Header navigation with section anchors; on mobile a collapsible menu opened by a button with data-testid menu",high,1
+FR-05,FR,,"Education section: KBTU BSc Information Systems Sep 2024 - Jun 2028 expected, 5th semester; Maximum School Shymkent 2024",high,1
+FR-06,FR,,"Subjects grouped by semester (3, 4, Fall 2026 in progress) with status and no grades",high,1
+FR-07,FR,,"Activities: achievements, experience, Tech Orda, olympiads and hackathons, skills and languages",high,1
+FR-08,FR,,"Project cards with title, description and stack; links only to approved public GitHub URLs (Radiogram is described in text only, without a link)",medium,1
+FR-09,FR,,"Plans section: ML electives, Tech Orda Apr 2027, graduation 2028, AI/ML engineer career",medium,1
+FR-10,FR,,"Contact section with GitHub and LinkedIn links only, opened with rel noopener noreferrer",high,1
+FR-11,FR,,"Privacy statement in three languages: no data collected, only language preference stored locally, no private data published",high,1
+FR-12,FR,,"Subjects filter requiring at least 2 characters with localized validation message",medium,2
+FR-13,FR,,"Automatic light/dark theme from the system setting and scroll-reveal animations respecting prefers-reduced-motion",low,2
+FR-14,FR,,"Public GitHub repo with README; static files deployed to InfinityFree htdocs with index.html at root",high,1
+NFR-01,NFR,,"Responsive: no horizontal scroll from 375 to 1440 px; touch targets at least 44 px",high,1
+NFR-02,NFR,,"Usability: one-tap language switch, current language marked with aria-pressed, one-level navigation",medium,1
+NFR-03,NFR,,"Accessibility structure: landmarks, one h1, logical headings, alt on every image, correct lang",high,1
+NFR-04,NFR,,"Accessibility interaction: keyboard operable, visible focus, skip link, contrast at least 4.5:1, Lighthouse accessibility at least 95",high,2
+NFR-05,NFR,,"Privacy: no phone, email, address, grades, documents or photos in repo or site; no trackers or cookies",high,1
+NFR-06,NFR,,"Security: HTTPS only, no http:// assets, no secrets in repo, no third-party scripts, DOM updates via textContent",high,1
+NFR-07,NFR,,"Performance: transferred size under 300 KB, Lighthouse mobile performance at least 90, no render-blocking external resources",medium,2
+NFR-08,NFR,,"Maintainability: one translation file per language with identical keys, no build step, README, consistent structure",medium,1
+NFR-09,NFR,,"UTF-8 and Kazakh letters render correctly; works in current Chrome, Firefox, Safari and iOS Safari",medium,1
+US-01,US,FR-02,"As a visitor I want to switch between Kazakh, Russian and English so that I can read the site in my language",high,1
+US-02,US,FR-04,"As a mobile visitor I want a compact menu so that I can reach any section",high,1
+US-03,US,FR-05,"As an instructor I want to see the owner's education so that I understand their background",high,1
+US-04,US,FR-06,"As a recruiter I want to see completed subjects so that I can gauge their foundation",high,1
+US-05,US,FR-07,"As a recruiter I want achievements and experience so that I can assess practical results",high,1
+US-06,US,FR-08,"As a visitor I want to see projects so that I can open the public code",medium,1
+US-07,US,FR-10,"As a recruiter I want professional links so that I can contact the owner safely",high,1
+US-08,US,FR-11,"As a visitor I want a privacy statement so that I know what happens with my data",high,1
+US-09,US,FR-01,"As a grader I want the required markers so that checks can be automated",high,1
+US-10,US,FR-04,"As a keyboard or screen-reader user I want accessible navigation so that I can use the site without a mouse",high,2
+US-11,US,FR-12,"As a visitor I want to filter subjects so that I can find a topic quickly",medium,2
+US-12,US,FR-13,"As a motion-sensitive visitor I want reduced animation so that the site is comfortable",low,2
+US-13,US,FR-14,"As the owner I want a public repo and a live HTTPS site so that the course can verify my work",high,1
+AC-01,AC,US-01,"Given any main page, when it loads, then lang-kk, lang-ru and lang-en buttons are present and visible (inside the menu on mobile)",high,1
+AC-02,AC,US-01,"Given the page in English, when I click lang-kk or lang-ru, then html lang becomes kk or ru and title, meta description, navigation, buttons, section text and validation messages are in that language with no raw keys visible",high,1
+AC-03,AC,US-01,"Given I chose Russian, when I reload the page, then it opens in Russian",medium,2
+AC-04,AC,US-02,"Given a 375 px viewport, when the page loads, then scrollWidth is at most 375",high,1
+AC-05,AC,US-02,"Given 375 px with the menu closed, when I tap the menu button, then navigation and language buttons appear and tapping a link closes the menu and scrolls to the section",high,1
+AC-06,AC,US-03,"Given the education section, when I read it in any language, then it shows KBTU, BSc Information Systems, Sep 2024 - Jun 2028 expected, and Maximum School Shymkent 2024",high,1
+AC-07,AC,US-04,"Given the subjects section, when it renders, then semester 3, semester 4 and Fall 2026 in progress are listed with statuses and no grade values appear",high,1
+AC-08,AC,US-05,"Given the activities section, when it renders, then it lists the ICPC 2025 Honorable Mention, Decentrathon 5.0 and 6.0, the three roles plus tutoring, and Tech Orda, all with dates",high,1
+AC-09,AC,US-06,"Given the projects section, when I inspect it, then each card has a title and description and every link is https, points to an approved GitHub URL and has rel noopener noreferrer",medium,1
+AC-10,AC,US-07,"Given the contact section, when I look for contacts, then GitHub and LinkedIn links are present and open in a new tab and no email or phone is shown",high,1
+AC-11,AC,US-08,"Given the privacy section in each language, when I read it, then it states that no personal data is collected and only the language preference is stored locally",high,1
+AC-12,AC,US-08,"Given the repository files, when scanned, then there is no email address, no phone number, no image of a person and no secret",high,1
+AC-13,AC,US-09,"Given the page, when queried, then exactly one element exists for each data-section value: intro, education, subjects, activities, projects, plans, contact, privacy",high,1
+AC-14,AC,US-09,"Given the page head, when inspected, then it has meta charset utf-8, a viewport meta and a non-empty meaningful title, and every img has an alt attribute",high,1
+AC-15,AC,US-09,"Given the deployed site, when crawled, then every internal and external link returns 200 and no resource uses http://",high,2
+AC-16,AC,US-10,"Given keyboard-only use, when I press Tab from the top, then the skip link comes first and all navigation, language and menu controls are reachable with visible focus and activate with Enter or Space",high,2
+AC-17,AC,US-10,"Given a Lighthouse accessibility audit in each language, when it finishes, then the score is at least 95 with no contrast or name/label failures",high,2
+AC-18,AC,US-11,"Given the filter with 1 character, when I submit, then a validation message appears in the current language",medium,2
+AC-19,AC,US-11,"Given 2 or more characters, when I submit, then only matching subjects stay visible",medium,2
+AC-20,AC,US-12,"Given prefers-reduced-motion reduce, when I scroll, then no reveal animation or smooth scrolling runs",low,2
+AC-21,AC,US-13,"Given the InfinityFree URL, when I open it with http or https, then the page loads over HTTPS with a valid certificate and no mixed content",high,1
+AC-22,AC,US-13,"Given the GitHub repo, when opened anonymously, then it is public, has a README with deploy steps and the commit history shows both iterations",high,2
