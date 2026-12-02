@@ -24,3 +24,9 @@ DNS evidence (12:57):
 14:18  13 passed, 2 failed        B-10, B-13          the page was neither the site nor the bot check (no data-section,
                                                       no /aes.js); B-15 saw 1 request instead of the site's resources
 15:02  15 passed, 0 failed        -                   first fully green run: every request reached the real site (propagation finished)
+
+DNS re-check at 15:50 (final audit): every authoritative nameserver (ns1/ns2.free.nf, ns1-ns5.byet.org)
+answers 185.27.134.149, but some Google Public DNS (8.8.8.8) caches still answered the old 185.27.134.24,
+and a fresh Chrome context then got the host's "DNS Resolution Error" page (server: nginx, not openresty).
+The old record was cached with a 24-hour TTL at about 12:36, so it expires from every cache by about
+12:40 on 3 December 2026. Live screenshots were retaken until all 12 showed the real site.

@@ -1,0 +1,5 @@
+Browser: firefox 138.0.4 (headless), 2026-12-02T10:58:23.300Z
+PASS click lang-kk: html lang=kk, title="Dias Tursynbek — KBTU ақпараттық жүйелер студенті,", education heading="Білім", 8 sections, scrollWidth=1280
+PASS click lang-ru: html lang=ru, title="Dias Tursynbek — студент KBTU, информационные сист", education heading="Образование", 8 sections, scrollWidth=1280
+PASS click lang-en: html lang=en, title="Dias Tursynbek — Information Systems student at KB", education heading="Education", 8 sections, scrollWidth=1280
+PASS 375 px viewport: scrollWidth=375, menu button display=grid

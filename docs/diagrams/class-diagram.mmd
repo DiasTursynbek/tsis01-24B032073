@@ -1,0 +1,74 @@
+%% UML class diagram — structure of src/js/main.js
+%% main.js has no JavaScript classes: it is one module (an IIFE) whose functions are grouped here by
+%% responsibility and shown as UML classes with stereotypes. Names are the real function and variable names.
+classDiagram
+  direction LR
+  class main_js {
+    <<module>>
+    -state : State
+    -el : Elements
+    +start()
+    -cacheElements()
+  }
+  class State {
+    <<object>>
+    +lang : string
+    +dict : Dictionary
+    +filterError : boolean
+    +filterNone : boolean
+    +token : number
+  }
+  class LanguageSwitcher {
+    <<functions>>
+    +initLanguage()
+    +setLanguage(lang, persist)
+    -initialLanguage() string
+    -applyDictionary(dict)
+    -updateButtons(lang)
+    -updateUrl(lang)
+    -showNotice(message)
+    +t(key) string
+  }
+  class Storage {
+    <<functions>>
+    -readStorage() string
+    -writeStorage(lang)
+  }
+  class Menu {
+    <<functions>>
+    +initMenu()
+  }
+  class SubjectsFilter {
+    <<functions>>
+    +initFilter()
+    -applyFilter(query)
+    -refreshFilter()
+    -setFilterError(hasError)
+    -renderFilterMessages()
+  }
+  class Reveal {
+    <<functions>>
+    +initReveal()
+    +initActiveNav()
+    -prefersReducedMotion() boolean
+  }
+  class Dictionary {
+    <<JSON file>>
+    i18n/kk.json
+    i18n/ru.json
+    i18n/en.json
+  }
+  class localStorage {
+    <<browser API>>
+    lang
+  }
+  main_js *-- State
+  main_js ..> LanguageSwitcher : start() calls
+  main_js ..> Menu : start() calls
+  main_js ..> SubjectsFilter : start() calls
+  main_js ..> Reveal : start() calls
+  LanguageSwitcher ..> Dictionary : fetch on change
+  LanguageSwitcher ..> Storage : persist choice
+  LanguageSwitcher ..> SubjectsFilter : refreshFilter()
+  Storage ..> localStorage : read / write
+  SubjectsFilter ..> LanguageSwitcher : t(key)

@@ -20,4 +20,4 @@ LinkedIn shows a sign-up wall to logged-out visitors, so one contact link fails 
 
 ## Next improvement
 
-First, I would ask a native Kazakh speaker to review the Kazakh text, because automated tests prove that every key is translated but not that it sounds natural. Second, I would move the date-dependent texts into one place with a "last updated" date, so that a new semester needs one edit instead of three dictionaries.
+First, I would ask a Kazakh-language teacher to proofread the Kazakh and Russian texts, because automated tests prove that every key is translated but not that it reads naturally, and I wrote and checked them myself. Second, I would move the date-dependent texts into one place with a "last updated" date, so that a new semester needs one edit instead of three dictionaries.

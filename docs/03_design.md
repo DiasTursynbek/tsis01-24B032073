@@ -16,9 +16,10 @@ Mobile: header with monogram, language buttons and a menu button (`data-testid="
 | Diagram | Kind | Source | Rendered |
 | --- | --- | --- | --- |
 | Switching the language | UML sequence diagram | `diagrams/sequence-language-switch.mmd` | `diagrams/sequence-language-switch.png` |
-| Static site on InfinityFree | Component diagram | `diagrams/component-diagram.mmd` | `diagrams/component-diagram.png` |
+| Static site on InfinityFree | Component diagram (Mermaid flowchart) | `diagrams/component-diagram.mmd` | `diagrams/component-diagram.png` |
+| Structure of `js/main.js` | UML class diagram (the module's functions grouped by responsibility, with stereotypes) | `diagrams/class-diagram.mmd` | `diagrams/class-diagram.png` |
 
-Both are editable Mermaid sources; the PNG files were rendered from them with Mermaid 11.4.1 in a browser.
+All are editable Mermaid sources; the PNG files were rendered from them with Mermaid 11.4.1 in a browser.
 
 ## Architecture and page structure
 
@@ -53,7 +54,7 @@ The page is fully readable in English without JavaScript; JavaScript adds langua
 ## Storage
 
 - No server-side storage and no database.
-- `localStorage` keeps one value: the chosen language (`lang`). No cookies, analytics or personal data.
+- `localStorage` keeps one value: the chosen language (`lang`). The site sets no cookies and collects no analytics or personal data; the only cookie is the host's technical bot-check cookie (`__test`), disclosed in the privacy section.
 - Source files are backed up in the public GitHub repository; releases are tagged (`v1.0`).
 
 ## Design decisions and trade-offs

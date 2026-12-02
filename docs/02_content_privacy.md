@@ -55,12 +55,12 @@ Media and other external items:
 
 | Risk | Likelihood / impact | Control |
 | --- | --- | --- |
-| Oversharing (contact data, location, grades leaking into the site or Git history) | Medium / high | Contact = GitHub + LinkedIn only; city only; automated scan for e-mail/phone patterns and image files in `src/` before every release; the repository was public from the first commit, so nothing private was ever committed |
+| Oversharing (contact data, location, grades leaking into the site or Git history) | Medium / high | Contact = GitHub + LinkedIn only; city only; automated scan for e-mail/phone patterns and image files in `src/` before every release; the repository was public from the first commit, so I scanned before every commit. Commit metadata of the first commits contains the e-mail of my Git configuration (not in any file); from the final audit on, commits use the GitHub no-reply address |
 | Copyright (photos, icons, fonts, templates) | Low / medium | No photos, own SVG icons, system fonts, no copied templates; `LICENSES.md` lists every item |
 | False or inflated claims | Medium / high | Every statement maps to a fact in my CV or my answers; AI-generated text was edited to remove exaggerations ("expert", "leading"); achievements are worded exactly ("Honorable Mention", "participant") |
 | Bias or tone in AI-generated text | Medium / medium | AI drafts were rewritten in plain first-person language; Kazakh and Russian translations reviewed by me so they do not sound machine-made or overly formal |
 | Account security (GitHub, InfinityFree, e-mail) | Low / high | Two-factor authentication on GitHub (enabled); InfinityFree is accessed only through Google sign-in (no separate hosting password), and the Google account has two-factor authentication enabled; no credentials in the repository, documents or screenshots |
-| Third-party tracking | Low / medium | No analytics, cookies, external scripts or fonts; only `localStorage` for the language choice |
+| Third-party tracking | Low / medium | No analytics, external scripts or fonts, and the site sets no cookies; only `localStorage` for the language choice. The free host's bot check sets one technical cookie (`__test`); the privacy section says so in all three languages (found in the final audit, 2 December 2026) |
 
 ## Contact method
 

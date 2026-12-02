@@ -19,7 +19,7 @@ A one-page personal website in Kazakh, Russian and English with eight sections m
 - Static HTML, CSS and vanilla JavaScript; no framework, build step, packages, web fonts or third-party scripts.
 - Language buttons (`data-testid="lang-kk|lang-ru|lang-en"`) change all texts, `<html lang>`, the title and the meta description; the choice is remembered in `localStorage` and can be set with `?lang=`.
 - Mobile menu (`data-testid="menu"`) below 1200 px, subjects filter with localized validation, system light/dark theme, reduced-motion support.
-- No login, backend, database, contact form, analytics or cookies. Contacts are GitHub and LinkedIn only.
+- No login, backend, database, contact form or analytics, and the site sets no cookies (the host's bot check sets one technical cookie, `__test`, which the privacy section discloses). Contacts are GitHub and LinkedIn only.
 - Hosted on an InfinityFree free subdomain over HTTPS. Nothing was bought.
 
 Requirements and acceptance criteria: `docs/requirements.csv` (AC-01 … AC-22). Tests that prove them: `docs/tests.csv`. Conventions for AI agents and contributors: `AGENTS.md`.
@@ -64,7 +64,7 @@ Deploy steps (InfinityFree):
 | `docs/07_reflection.md`, `08_checkpoints.md` | Reflection; supervision checkpoints (none were held) |
 | `docs/evidence/` | Initial prompt and first output, test runs, screenshots, Lighthouse summary, manual test |
 | `ai/exchange-01.md` … `exchange-07.md` | Every AI exchange: exact prompt, complete response, what I used and changed |
-| `tools/` | `check.mjs`, `browser-tests.mjs` (tests) and `build-pdfs.py` (builds the two PDFs from the Markdown and CSV files) |
+| `tools/` | `check.mjs`, `browser-tests.mjs`, `firefox-check.mjs` (tests) and `build-pdfs.py` (builds the two PDFs from the Markdown and CSV files) |
 | `submission/` | Report and AI evidence PDFs, source and demo notes, presentation |
 | `AGENTS.md`, `CLAUDE.md` | Instructions for AI coding agents |
 | `LICENSES.md` | Licences of reused items (none in the website) |

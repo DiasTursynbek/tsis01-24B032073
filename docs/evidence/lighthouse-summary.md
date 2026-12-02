@@ -2,7 +2,7 @@
 
 Tool: Lighthouse 13.6.0 through Chrome DevTools (navigation mode), Chrome 158, `http://localhost:8090/`.
 The full HTML/JSON reports contain base64 screenshots of the page, so they are kept outside the repository; scores and findings are copied here.
-This Lighthouse integration does not include the Performance category, so performance was measured with a Chrome performance trace; the Lighthouse Performance score will be measured on the deployed HTTPS site with PageSpeed Insights (`docs/06_deployment.md`).
+This Lighthouse integration does not include the Performance category, so performance was measured with a Chrome performance trace; the Lighthouse Performance score was then measured on the deployed HTTPS site with PageSpeed Insights: 100 on mobile and desktop (`docs/06_deployment.md`, `pagespeed-mobile.png`).
 
 ## Run 1 (after review fixes, before my Lighthouse fixes)
 

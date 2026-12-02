@@ -122,7 +122,7 @@
   "contact_newtab": "(opens in a new tab)",
   "contact_note": "I do not publish an e-mail address or a phone number.",
   "priv_heading": "Privacy",
-  "priv_1": "This site itself collects no personal data, sets no cookies and uses no analytics. The hosting provider may keep standard technical server logs.",
+  "priv_1": "This site itself collects no personal data, sets no cookies and uses no analytics. The free hosting provider sets one technical cookie (__test) for its bot protection and may keep standard server logs.",
   "priv_2": "Only your chosen language is saved in your browser (localStorage). It never leaves your device.",
   "priv_3": "I do not publish my phone number, e-mail address, home address, grades, documents or photos.",
   "foot_source": "Source code of this site on GitHub",
