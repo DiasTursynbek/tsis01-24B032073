@@ -1,0 +1,21 @@
+%% Component diagram — static site on InfinityFree (no backend)
+flowchart LR
+  subgraph Browser["Visitor's browser"]
+    HTML["index.html<br/>semantic sections, English fallback text,<br/>data-i18n keys, data-section markers"]
+    CSS["css/styles.css<br/>custom properties, responsive grid,<br/>light/dark (prefers-color-scheme),<br/>reduced motion"]
+    JS["js/main.js<br/>i18n controller · mobile menu ·<br/>subjects filter · reveal animations"]
+    LS[("localStorage<br/>lang only")]
+  end
+  subgraph Host["InfinityFree htdocs (HTTPS)"]
+    KK["i18n/kk.json"]
+    RU["i18n/ru.json"]
+    EN["i18n/en.json"]
+    ICO["favicon.svg"]
+    ERR["404.html"]
+    HT[".htaccess<br/>force HTTPS, security headers"]
+  end
+  HTML --> CSS
+  HTML --> JS
+  JS -- "fetch on language change" --> KK & RU & EN
+  JS -- "read / write" --> LS
+  HT -. "redirects http → https" .-> HTML

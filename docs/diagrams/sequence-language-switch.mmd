@@ -1,0 +1,23 @@
+%% UML sequence diagram — switching the language
+sequenceDiagram
+  actor V as Visitor
+  participant B as Language button<br/>(data-testid=lang-ru)
+  participant M as main.js (i18n controller)
+  participant S as localStorage
+  participant F as i18n/ru.json (HTTPS, same origin)
+  participant D as DOM
+
+  V->>B: click "RU"
+  B->>M: setLanguage("ru")
+  alt dictionary not cached
+    M->>F: fetch("i18n/ru.json")
+    F-->>M: JSON (same keys as kk/en)
+  end
+  M->>D: html lang = "ru", title, meta description
+  M->>D: textContent of every [data-i18n] node
+  M->>D: aria-pressed on KZ/RU/EN buttons
+  M->>S: setItem("lang", "ru")
+  M->>D: update ?lang=ru in the address bar (history.replaceState)
+  alt fetch fails (offline / blocked)
+    M->>D: keep current language, show a short notice
+  end

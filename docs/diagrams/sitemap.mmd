@@ -1,0 +1,12 @@
+%% Sitemap — one page (src/index.html) with anchored sections; every block carries data-section
+flowchart LR
+  Home["index.html<br/>header: name · nav · KZ | RU | EN · ☰ (mobile)"]
+  Home --> I["#intro<br/>data-section=intro"]
+  Home --> E["#education<br/>data-section=education"]
+  Home --> S["#subjects<br/>data-section=subjects<br/>(filter + validation)"]
+  Home --> A["#activities<br/>data-section=activities<br/>achievements · experience · skills · languages"]
+  Home --> P["#projects<br/>data-section=projects"]
+  Home --> L["#plans<br/>data-section=plans"]
+  Home --> C["#contact<br/>data-section=contact<br/>GitHub · LinkedIn"]
+  Home --> V["#privacy<br/>data-section=privacy"]
+  Home -.-> X["404.html<br/>friendly error page (3 languages)"]
