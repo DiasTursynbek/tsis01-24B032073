@@ -1,0 +1,22 @@
+# Browser tests against https://24b032073.free.nf on launch day (2026-12-02, UTC+5)
+# Hosting account and subdomain created at about 12:35; files uploaded 12:45; .htaccess updated 12:52.
+
+time   result                     failing tests       cause found
+12:47  13 passed, 2 failed        B-03, B-04          tests checked InfinityFree's bot-check page (/aes.js) before its redirect
+12:49  12 passed, 3 failed        B-01, B-12, B-13    same; screenshot of B-13 = InfinityFree "DNS Resolution Error" page
+       -> my change in tools/browser-tests.mjs: wait for the bot-check redirect (passHostChallenge)
+12:50  14 passed, 1 failed        B-05                "DNS Resolution Error" page from the host
+12:51  13 passed, 2 failed        B-06, B-13          same
+12:56  8 passed, 7 failed         B-01 B-02 B-05 B-06 B-09 B-10 B-13   same (screenshot B-01)
+12:58  11 passed, 4 failed        B-03 B-05 B-07 B-14 same, plus one "404 Not Found nginx" from another host node
+
+Every check that reached the real site passed (B-15 HTTPS + http->https redirect, B-14 custom 404 page,
+B-02 all 134 translated nodes in kk/ru/en, B-11 validation, B-13 visibility …) at least once.
+
+DNS evidence (12:57):
+  authoritative ns1.free.nf : 24b032073.free.nf A 185.27.134.149 (TTL 86400)
+  first lookup at 12:36      : 185.27.134.24
+  curl --resolve …:185.27.134.24  -> InfinityFree "DNS Resolution Error" page (domain not on that server)
+  curl --resolve …:185.27.134.149 -> the bot-check page, then the site
+=> during the first hours some resolvers/caches still return the old address; the failures are hosting
+   propagation, not defects of the site. The deployed run is repeated after propagation (see docs/06_deployment.md).

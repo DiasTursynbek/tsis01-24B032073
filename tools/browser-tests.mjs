@@ -10,10 +10,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'docs', 'evidence', 'auto');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const BASE = (process.env.BASE_URL || 'http://localhost:8080').replace(/\/+$/, '');
 const IS_HTTPS = BASE.startsWith('https://');
+// Owner change: runs against the deployed https site keep their own evidence folder, so they never overwrite the local run.
+const OUT_NAME = IS_HTTPS ? 'auto-deployed' : 'auto';
+const OUT = path.join(ROOT, 'docs', 'evidence', OUT_NAME);
 const LANGS = ['kk', 'ru', 'en'];
 const SECTIONS = ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -787,7 +789,7 @@ async function main() {
         try {
           const file = path.join(OUT, `${test.id}.png`);
           await page.screenshot(file);
-          evidence = `docs/evidence/auto/${test.id}.png`;
+          evidence = `docs/evidence/${OUT_NAME}/${test.id}.png`;
         } catch { /* screenshot is best effort */ }
         await page.close();
       }
@@ -816,7 +818,7 @@ async function main() {
 
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 2) + '\n');
   const count = (r) => results.filter((x) => x.result === r).length;
-  console.log(`\n${count('PASS')} passed, ${count('FAIL')} failed, ${count('SKIP')} skipped. Results: docs/evidence/auto/results.json`);
+  console.log(`\n${count('PASS')} passed, ${count('FAIL')} failed, ${count('SKIP')} skipped. Results: docs/evidence/${OUT_NAME}/results.json`);
   process.exit(exitCode);
 }
 
