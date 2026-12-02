@@ -247,6 +247,14 @@
     }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
     root.classList.add('reveal-ready');
     items.forEach(function (el) { observer.observe(el); });
+
+    /* Fallback: never leave anything offset (slow devices, jump links, printing). */
+    function revealAll() {
+      items.forEach(function (el) { el.classList.add('visible'); });
+      observer.disconnect();
+    }
+    window.setTimeout(revealAll, 1500);
+    window.addEventListener('beforeprint', revealAll);
   }
 
   function initActiveNav() {

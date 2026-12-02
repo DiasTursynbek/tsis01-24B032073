@@ -354,8 +354,8 @@ a:hover { color: var(--accent-hover); }
 .nf .panel { margin-bottom: 1rem; }
 
 /* ---------- Reveal on scroll (only when JS enables it) ---------- */
-.reveal-ready .reveal:not(.visible) { opacity: 0; transform: translateY(14px); }
-.reveal-ready .reveal { transition: opacity .5s ease, transform .5s ease; }
+.reveal-ready .reveal:not(.visible) { transform: translateY(14px); }
+.reveal-ready .reveal { transition: transform .5s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready .reveal:not(.visible) { opacity: 1; transform: none; }
