@@ -3,7 +3,7 @@ id: 7
 date: 2026-12-02
 tool: Claude Code 2.1.322 (Anthropic CLI agent, headless `claude -p`)
 model: claude-sonnet-5-5
-stage: implementation (review fixes)
+stage: implementation
 ---
 ## Prompt summary
 Implementation of accepted review findings: site fixes R-02, R-09, R-10, R-11, R-15, R-17, R-18, R-20 and stronger tests R-03, R-04, R-05, R-07, R-08, R-21, with the smallest changes and all markers kept.

@@ -1,2 +1,3 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/DiasTursynbek/tsis01-24B032073
+Vibe platform project: https://github.com/DiasTursynbek/tsis01-24B032073
+Vibe platform: Claude Code (Anthropic CLI agent, run locally in headless mode); it has no hosted project page, so the repository and the AI exchanges in ai/exchange-01.md ... ai/exchange-07.md are the project record.

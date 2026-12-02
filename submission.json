@@ -1,17 +1,22 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B032073",
+  "full_name": "Dias Tursynbek",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://24b032073.free.nf",
+  "repo_url": "https://github.com/DiasTursynbek/tsis01-24B032073",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code",
+  "vibe_project_url": "https://github.com/DiasTursynbek/tsis01-24B032073",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "InfinityFree free plan shows its own JavaScript bot-check page before the first visit, so tools without JavaScript (curl) cannot read the site",
+    "Kazakh and Russian texts are applied by JavaScript; without JavaScript the page is shown in English",
+    "Date-dependent texts (current semester, next semester) are correct for December 2026 and must be updated in January 2027",
+    "No contact form: visitors contact me through GitHub or LinkedIn"
+  ]
 }
