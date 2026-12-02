@@ -6,7 +6,7 @@
     "expected": "lang-kk, lang-ru and lang-en buttons exist and are visible at 1280x800",
     "actual": "OK lang-kk [exists=true visible=true]; OK lang-ru [exists=true visible=true]; OK lang-en [exists=true visible=true]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:42.110Z",
+    "date": "2026-12-02T06:52:28.455Z",
     "evidence": "docs/evidence/auto/B-01.png"
   },
   {
@@ -14,9 +14,9 @@
     "ac": "AC-02",
     "category": "functional",
     "expected": "clicking kk/ru/en sets html lang, title and intro text from the dictionary, only the active button has aria-pressed=true, no raw keys visible",
-    "actual": "OK kk: html lang [kk]; OK kk: title from dictionary [Dias Tursynbek — KBTU ақпараттық жүйелер]; OK kk: intro text from dictionary [KBTU студенті · Ақпараттық жүйелер · AI/]; OK kk: aria-pressed only on active [{\"lang-kk\":\"true\",\"lang-ru\":\"false\",\"lang-en\":\"false\"}]; OK kk: no raw keys visible [none]; OK ru: html lang [ru]; OK ru: title from dictionary [Dias Tursynbek — студент KBTU, информаци]; OK ru: intro text from dictionary [Студент KBTU · Информационные системы · ]; OK ru: aria-pressed only on active [{\"lang-kk\":\"false\",\"lang-ru\":\"true\",\"lang-en\":\"false\"}]; OK ru: no raw keys visible [none]; OK en: html lang [en]; OK en: title from dictionary [Dias Tursynbek — Information Systems stu]; OK en: intro text from dictionary [KBTU student · Information Systems · AI/]; OK en: aria-pressed only on active [{\"lang-kk\":\"false\",\"lang-ru\":\"false\",\"lang-en\":\"true\"}]; OK en: no raw keys visible [none]; OK titles differ between languages; OK intro text differs between languages",
+    "actual": "OK kk: meta description from dictionary; OK kk: every data-i18n / data-i18n-attr node equals the dictionary [129 nodes ok]; OK kk: html lang [kk]; OK kk: title from dictionary [Dias Tursynbek — KBTU ақпараттық жүйелер]; OK kk: intro text from dictionary [KBTU студенті · Ақпараттық жүйелер · AI/]; OK kk: aria-pressed only on active [{\"lang-kk\":\"true\",\"lang-ru\":\"false\",\"lang-en\":\"false\"}]; OK kk: no raw keys visible [none]; OK ru: meta description from dictionary; OK ru: every data-i18n / data-i18n-attr node equals the dictionary [129 nodes ok]; OK ru: html lang [ru]; OK ru: title from dictionary [Dias Tursynbek — студент KBTU, информаци]; OK ru: intro text from dictionary [Студент KBTU · Информационные системы · ]; OK ru: aria-pressed only on active [{\"lang-kk\":\"false\",\"lang-ru\":\"true\",\"lang-en\":\"false\"}]; OK ru: no raw keys visible [none]; OK en: meta description from dictionary; OK en: every data-i18n / data-i18n-attr node equals the dictionary [129 nodes ok]; OK en: html lang [en]; OK en: title from dictionary [Dias Tursynbek — Information Systems stu]; OK en: intro text from dictionary [KBTU student · Information Systems · AI/]; OK en: aria-pressed only on active [{\"lang-kk\":\"false\",\"lang-ru\":\"false\",\"lang-en\":\"true\"}]; OK en: no raw keys visible [none]; OK titles differ between languages; OK intro text differs between languages",
     "result": "PASS",
-    "date": "2026-12-02T06:43:42.527Z",
+    "date": "2026-12-02T06:52:28.896Z",
     "evidence": "docs/evidence/auto/B-02.png"
   },
   {
@@ -26,7 +26,7 @@
     "expected": "after choosing ru and reloading (also with a clean URL) the page is Russian; /?lang=kk opens Kazakh",
     "actual": "OK ru after reload [lang=ru, url=/?lang=ru]; OK ru on clean URL (localStorage) [ru from localStorage on a clean URL]; OK ?lang=kk [lang=kk]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:43.215Z",
+    "date": "2026-12-02T06:52:29.483Z",
     "evidence": "docs/evidence/auto/B-03.png"
   },
   {
@@ -36,7 +36,7 @@
     "expected": "at 375x812 document scrollWidth <= 375 in kk, ru and en",
     "actual": "OK kk: scrollWidth [scrollWidth=375, body=375, innerWidth=375]; OK ru: scrollWidth [scrollWidth=375, body=375, innerWidth=375]; OK en: scrollWidth [scrollWidth=375, body=375, innerWidth=375]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:43.778Z",
+    "date": "2026-12-02T06:52:30.071Z",
     "evidence": "docs/evidence/auto/B-04.png"
   },
   {
@@ -46,7 +46,7 @@
     "expected": "menu button visible and nav hidden; click opens nav (aria-expanded=true); clicking a nav link closes it",
     "actual": "OK initial: menu visible, nav hidden [{\"btn\":true,\"nav\":false,\"exp\":\"false\"}]; OK after click: nav visible, aria-expanded=true [{\"btn\":true,\"nav\":true,\"exp\":\"true\"}]; OK after link click: menu closed [{\"btn\":true,\"nav\":false,\"exp\":\"false\"}]; OK page scrolled to #education [education top=256px]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:44.583Z",
+    "date": "2026-12-02T06:52:30.811Z",
     "evidence": "docs/evidence/auto/B-05.png"
   },
   {
@@ -54,9 +54,9 @@
     "ac": "AC-06, AC-07",
     "category": "content",
     "expected": "education has KBTU and Maximum School; subjects list semester 3, 4 and the in-progress semester; no grade values (kk, ru, en)",
-    "actual": "OK kk: education KBTU + Maximum School; OK kk: three semester groups [3 groups]; OK kk: semester titles 3/4/5 [3-семестр · 2025 ж. күз | 4-семестр · 2026 ж. көктем | 5-семестр · 2026 ж. күз]; OK kk: only last semester in progress [progress=false/false/true]; OK kk: no grade values in semester lists [none]; OK ru: education KBTU + Maximum School; OK ru: three semester groups [3 groups]; OK ru: semester titles 3/4/5 [3-й семестр · осень 2025 | 4-й семестр · весна 2026 | 5-й семестр · осень 2026]; OK ru: only last semester in progress [progress=false/false/true]; OK ru: no grade values in semester lists [none]; OK en: education KBTU + Maximum School; OK en: three semester groups [3 groups]; OK en: semester titles 3/4/5 [Semester 3 · Fall 2025 | Semester 4 · Spring 2026 | Semester 5 · Fall 2026]; OK en: only last semester in progress [progress=false/false/true]; OK en: no grade values in semester lists [none]",
+    "actual": "OK kk: education KBTU + Maximum School; OK kk: KBTU dates and school year from dictionary [2024 ж. қыркүйек – 2028 ж. маусым (күтілуде) | 2024 жылы бітірдім]; OK kk: three semester groups [3 groups]; OK kk: semester titles 3/4/5 [3-семестр · 2025 ж. күз | 4-семестр · 2026 ж. көктем | 5-семестр · 2026 ж. күз]; OK kk: only last semester in progress [progress=false/false/true]; OK kk: no grade values in semester lists [none]; OK ru: education KBTU + Maximum School; OK ru: KBTU dates and school year from dictionary [сентябрь 2024 – июнь 2028 (ожидается) | Окончил в 2024 году]; OK ru: three semester groups [3 groups]; OK ru: semester titles 3/4/5 [3-й семестр · осень 2025 | 4-й семестр · весна 2026 | 5-й семестр · осень 2026]; OK ru: only last semester in progress [progress=false/false/true]; OK ru: no grade values in semester lists [none]; OK en: education KBTU + Maximum School; OK en: KBTU dates and school year from dictionary [Sep 2024 – Jun 2028 (expected) | Graduated in 2024]; OK en: three semester groups [3 groups]; OK en: semester titles 3/4/5 [Semester 3 · Fall 2025 | Semester 4 · Spring 2026 | Semester 5 · Fall 2026]; OK en: only last semester in progress [progress=false/false/true]; OK en: no grade values in semester lists [none]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:45.177Z",
+    "date": "2026-12-02T06:52:31.388Z",
     "evidence": "docs/evidence/auto/B-06.png"
   },
   {
@@ -64,9 +64,9 @@
     "ac": "AC-08, AC-09",
     "category": "content",
     "expected": "activities mention ICPC and Decentrathon (5.0, 6.0); every project link is https://github.com/DiasTursynbek/… with rel noopener; Radiogram has no link",
-    "actual": "OK kk: ICPC; OK kk: Decentrathon 5.0 and 6.0; OK kk: Tech Orda; OK ru: ICPC; OK ru: Decentrathon 5.0 and 6.0; OK ru: Tech Orda; OK en: ICPC; OK en: Decentrathon 5.0 and 6.0; OK en: Tech Orda; OK project links exist [2 links]; OK all project links https GitHub DiasTursynbek + noopener [smart-campus-practice13, student-event-organizer-a6]; OK Radiogram has no link",
+    "actual": "OK kk: four experience titles and dates [4 titles + 4 dates]; OK kk: ICPC; OK kk: Decentrathon 5.0 and 6.0; OK kk: Tech Orda; OK ru: four experience titles and dates [4 titles + 4 dates]; OK ru: ICPC; OK ru: Decentrathon 5.0 and 6.0; OK ru: Tech Orda; OK en: four experience titles and dates [4 titles + 4 dates]; OK en: ICPC; OK en: Decentrathon 5.0 and 6.0; OK en: Tech Orda; OK project links exist [2 links]; OK all project links https GitHub DiasTursynbek + noopener [smart-campus-practice13, student-event-organizer-a6]; OK Radiogram has no link",
     "result": "PASS",
-    "date": "2026-12-02T06:43:46.009Z",
+    "date": "2026-12-02T06:52:32.202Z",
     "evidence": "docs/evidence/auto/B-07.png"
   },
   {
@@ -76,7 +76,7 @@
     "expected": "contact has exactly GitHub and LinkedIn links, no \"@\" or \"mailto:\"; privacy text mentions localStorage in each language",
     "actual": "OK kk: no @, mailto: or tel: [at=false mailto=0 tel=0]; OK kk: privacy mentions localStorage; OK ru: no @, mailto: or tel: [at=false mailto=0 tel=0]; OK ru: privacy mentions localStorage; OK exactly 2 links: GitHub + LinkedIn [github.com/DiasTursynbek, www.linkedin.com/in/dias-tursynbek-0a5185383]; OK links open in a new tab; OK en: no @, mailto: or tel: [at=false mailto=0 tel=0]; OK en: privacy mentions localStorage",
     "result": "PASS",
-    "date": "2026-12-02T06:43:46.828Z",
+    "date": "2026-12-02T06:52:32.980Z",
     "evidence": "docs/evidence/auto/B-08.png"
   },
   {
@@ -86,7 +86,7 @@
     "expected": "exactly one element per data-section; charset, viewport, title present; every img has alt",
     "actual": "OK one element per data-section [8 sections, each once]; OK charset utf-8 [meta=true UTF-8]; OK viewport meta; OK title not empty [Dias Tursynbek — Information Systems stu]; OK every img has alt [0 img, 0 without alt]; OK one h1 [1 h1]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:47.622Z",
+    "date": "2026-12-02T06:52:33.700Z",
     "evidence": "docs/evidence/auto/B-09.png"
   },
   {
@@ -96,7 +96,7 @@
     "expected": "first Tab focuses the skip link; language buttons and menu button are reachable by Tab (tabIndex>=0) with a visible focus style",
     "actual": "OK first Tab = skip link [A.skip-link href=#main]; OK skip link focus style [outline=solid 3px]; OK lang-kk: focusable + visible focus [tabIndex=0 outline=solid 3px]; OK lang-ru: focusable + visible focus [tabIndex=0 outline=solid 3px]; OK lang-en: focusable + visible focus [tabIndex=0 outline=solid 3px]; OK menu: focusable + visible focus [tabIndex=0 outline=solid 3px]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:47.893Z",
+    "date": "2026-12-02T06:52:33.925Z",
     "evidence": "docs/evidence/auto/B-10.png"
   },
   {
@@ -106,7 +106,7 @@
     "expected": "1 character shows localized validation + aria-invalid (en, ru); \"learn\" leaves only matching subject cards visible",
     "actual": "OK en: message for 1 character [\"Please enter at least 2 characters.\" aria-invalid=true]; OK ru: visible message re-rendered in Russian [\"Введите не менее 2 символов.\"]; OK ru: message for 1 character [\"Введите не менее 2 символов.\" aria-invalid=true]; OK \"learn\": only matching cards visible [2 of 14 visible, allMatch=true, matchingHidden=0]; OK \"learn\": aria-invalid cleared [null]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:48.314Z",
+    "date": "2026-12-02T06:52:34.352Z",
     "evidence": "docs/evidence/auto/B-11.png"
   },
   {
@@ -114,19 +114,19 @@
     "ac": "AC-20",
     "category": "accessibility",
     "expected": "with prefers-reduced-motion: reduce, after scrolling every section has opacity 1, no transition/animation running and no smooth scrolling",
-    "actual": "OK reduced motion emulation active [true]; OK every section opacity 1, no transition/animation [8 sections ok after scrolling to y=2868]; OK no smooth scrolling [scroll-behavior=auto]",
+    "actual": "OK reduced motion emulation active [true]; OK every section opacity 1, no transition/animation [8 sections ok after scrolling to y=2894]; OK no smooth scrolling [scroll-behavior=auto]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:49.080Z",
+    "date": "2026-12-02T06:52:35.076Z",
     "evidence": "docs/evidence/auto/B-12.png"
   },
   {
     "id": "B-13",
     "ac": "extra (visibility)",
     "category": "robustness",
-    "expected": "without scrolling, every data-section element has computed opacity 1 and visibility visible",
-    "actual": "OK sections visible without scrolling [8 sections opacity 1, visibility visible]",
+    "expected": "sections are never at opacity 0 while loading; after 2.5 s (longer than the 1.5 s reveal fallback) without scrolling every data-section has opacity 1, visibility visible and transform none",
+    "actual": "OK sections never at opacity 0 before waiting [8 sections, min opacity > 0]; OK sections fully shown after 2.5 s without scrolling [8 sections opacity 1, visibility visible, transform none]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:50.392Z",
+    "date": "2026-12-02T06:52:36.351Z",
     "evidence": "docs/evidence/auto/B-13.png"
   },
   {
@@ -136,7 +136,7 @@
     "expected": "local: status of /does-not-exist is recorded; https: status 404 and the 404 page text",
     "actual": "OK status recorded (local server) [status=404; text=\"Error response Error code: 404 Message: File not found. Erro\"]",
     "result": "PASS",
-    "date": "2026-12-02T06:43:52.302Z",
+    "date": "2026-12-02T06:52:40.087Z",
     "evidence": "docs/evidence/auto/B-14.png"
   },
   {
@@ -146,7 +146,7 @@
     "expected": "https only: final URL is https, no request over http (also when starting from the http:// address)",
     "actual": "skipped: BASE_URL is not https",
     "result": "SKIP",
-    "date": "2026-12-02T06:43:52.535Z",
+    "date": "2026-12-02T06:52:40.265Z",
     "evidence": null
   }
 ]

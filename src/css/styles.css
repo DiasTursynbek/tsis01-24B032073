@@ -145,7 +145,12 @@ a:hover { color: var(--accent-hover); }
 
 .brand-name { display: none; }
 
-.lang-switch { display: flex; gap: .25rem; }
+/* DOM order is brand, nav, language, menu button (desktop focus order);
+   on mobile the visual order is brand, language, menu button, nav. */
+.brand { order: 1; }
+.lang-switch { display: flex; gap: .25rem; order: 2; }
+.menu-btn { order: 3; }
+.site-nav { order: 4; }
 
 /* ---------- Page grid and panels ---------- */
 .page-grid {
@@ -276,6 +281,15 @@ a:hover { color: var(--accent-hover); }
 /* Collapsible only when JS is available */
 .js .site-nav:not(.open) { display: none; }
 
+/* Below 900 px the open menu must fit the viewport: header row is 3.75 rem + 1 px border */
+@media (max-width: 899.98px) {
+  .site-nav {
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+}
+
 /* ---------- Subjects: filter, badges, cards ---------- */
 .filter { margin-bottom: .5rem; }
 .filter label { display: block; font-weight: 600; margin-bottom: .3rem; }
@@ -291,6 +305,7 @@ a:hover { color: var(--accent-hover); }
   border: 1px solid var(--muted);
   border-radius: var(--radius-sm);
 }
+.filter input::placeholder { color: var(--muted); opacity: 1; }
 .filter input[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
 
 .field-msg { min-height: 1.4em; margin: .3rem 0 0; font-size: .95rem; }

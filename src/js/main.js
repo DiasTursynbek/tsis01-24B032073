@@ -161,6 +161,7 @@
         root.lang = lang;
         applyDictionary(dict);
         updateButtons(lang);
+        refreshFilter();
         renderFilterMessages();
         if (persist) { writeStorage(lang); }
         updateUrl(lang);
@@ -201,8 +202,23 @@
 
     button.addEventListener('click', function () { setOpen(!isOpen()); });
 
+    /* Move focus to the heading of the chosen section so keyboard users keep their place. */
+    function focusTarget(link) {
+      var href = link.getAttribute('href') || '';
+      var section = href.charAt(0) === '#' ? document.getElementById(href.slice(1)) : null;
+      var heading = section && document.getElementById(section.getAttribute('aria-labelledby'));
+      if (!heading) { return; }
+      heading.setAttribute('tabindex', '-1');
+      heading.addEventListener('blur', function () { heading.removeAttribute('tabindex'); }, { once: true });
+      heading.focus({ preventScroll: true });
+    }
+
     nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) { setOpen(false); }
+      var link = event.target.closest('a');
+      if (!link) { return; }
+      var wasOpen = isOpen();
+      setOpen(false);
+      if (wasOpen) { focusTarget(link); }
     });
 
     document.addEventListener('keydown', function (event) {
@@ -253,6 +269,13 @@
       groups[g].hidden = groups[g].querySelectorAll('[data-subject]:not([hidden])').length === 0;
     }
     state.filterNone = q !== '' && visible === 0;
+  }
+
+  /* After a language change: re-filter with the current input if it is valid, else show all cards. */
+  function refreshFilter() {
+    if (!el.filterInput) { return; }
+    var value = el.filterInput.value.trim();
+    applyFilter(value.length >= FILTER_MIN_CHARS ? value : '');
   }
 
   /* Validate on submit, filter on success, reset with the clear button. */

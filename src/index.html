@@ -20,17 +20,6 @@
         <span class="brand-name">Dias Tursynbek</span>
       </a>
 
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang_label">
-        <button type="button" data-testid="lang-kk" lang="kk" aria-pressed="false">ҚАЗ</button>
-        <button type="button" data-testid="lang-ru" lang="ru" aria-pressed="false">РУС</button>
-        <button type="button" data-testid="lang-en" lang="en" aria-pressed="true">ENG</button>
-      </div>
-
-      <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:menu_label">
-        <svg class="icon-open" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <svg class="icon-close" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-
       <nav id="site-nav" class="site-nav" aria-label="Main" data-i18n-attr="aria-label:nav_label">
         <ul>
           <li><a href="#intro" data-i18n="nav_intro">About</a></li>
@@ -43,6 +32,17 @@
           <li><a href="#privacy" data-i18n="nav_privacy">Privacy</a></li>
         </ul>
       </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang_label">
+        <button type="button" data-testid="lang-kk" lang="kk" aria-label="Қазақша" aria-pressed="false">ҚАЗ</button>
+        <button type="button" data-testid="lang-ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+        <button type="button" data-testid="lang-en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+      </div>
+
+      <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-attr="aria-label:menu_label">
+        <svg class="icon-open" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="icon-close" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
   </header>
 
@@ -143,7 +143,7 @@
           <h3 data-i18n="act_more_h">Beyond the classroom</h3>
           <ul class="list">
             <li data-i18n="more_olymp">Olympiad programming and hackathons.</li>
-            <li data-i18n="more_games">My own games and side projects, for example “Villages” («Деревни»), a browser real-time strategy game that I play with friends.</li>
+            <li data-i18n="more_games">My own games and side projects, for example “Villages”, a browser real-time strategy game that I play with friends.</li>
             <li data-i18n="more_techorda">Tech Orda — Data Science course, Oct 2026 – Apr 2027.</li>
           </ul>
         </div>
@@ -209,7 +209,7 @@
           <p class="meta"><span data-i18n="proj_stack">Stack</span>: Python, FastAPI, NATS JetStream</p>
         </li>
         <li class="card">
-          <h3>Villages («Деревни»)</h3>
+          <h3>Villages («<span lang="ru">Деревни</span>»)</h3>
           <p data-i18n="proj_vill_d">My own browser real-time strategy game that I play with friends.</p>
         </li>
         <li class="card">
@@ -256,7 +256,7 @@
     <section id="privacy" data-section="privacy" class="panel reveal" aria-labelledby="privacy-h">
       <h2 id="privacy-h" data-i18n="priv_heading">Privacy</h2>
       <ul class="list">
-        <li data-i18n="priv_1">This site collects no personal data, sets no cookies and uses no analytics.</li>
+        <li data-i18n="priv_1">This site itself collects no personal data, sets no cookies and uses no analytics. The hosting provider may keep standard technical server logs.</li>
         <li data-i18n="priv_2">Only your chosen language is saved in your browser (localStorage). It never leaves your device.</li>
         <li data-i18n="priv_3">I do not publish my phone number, e-mail address, home address, grades, documents or photos.</li>
       </ul>

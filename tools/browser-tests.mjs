@@ -320,6 +320,29 @@ const tests = [
         }, keys);
         snaps[l] = s;
         const d = dicts[l];
+        const dom = await page.eval((dict) => {
+          const bad = [];
+          let count = 0;
+          document.querySelectorAll('[data-i18n]').forEach((n) => {
+            count++;
+            const k = n.getAttribute('data-i18n');
+            if (n.textContent !== dict[k]) bad.push(k);
+          });
+          document.querySelectorAll('[data-i18n-attr]').forEach((n) => {
+            n.getAttribute('data-i18n-attr').split(';').forEach((pair) => {
+              const i = pair.indexOf(':');
+              if (i < 1) return;
+              const a = pair.slice(0, i).trim();
+              const k = pair.slice(i + 1).trim();
+              count++;
+              if (n.getAttribute(a) !== dict[k]) bad.push(`${a}:${k}`);
+            });
+          });
+          const meta = document.querySelector('meta[name="description"]');
+          return { bad, count, metaOk: !!meta && meta.getAttribute('content') === dict.meta_desc };
+        }, d);
+        t.check(`${l}: meta description from dictionary`, dom.metaOk, '');
+        t.check(`${l}: every data-i18n / data-i18n-attr node equals the dictionary`, dom.bad.length === 0, dom.bad.length ? dom.bad.slice(0, 8).join(', ') : `${dom.count} nodes ok`);
         t.check(`${l}: html lang`, s.lang === l, s.lang);
         t.check(`${l}: title from dictionary`, s.title === d.meta_title, s.title.slice(0, 40));
         t.check(`${l}: intro text from dictionary`, s.role === d.intro_role && s.intro === d.intro_text, s.role.slice(0, 40));
@@ -416,6 +439,7 @@ const tests = [
           };
         });
         t.check(`${l}: education KBTU + Maximum School`, /KBTU/.test(r.edu) && /Maximum School/.test(r.edu), '');
+        t.check(`${l}: KBTU dates and school year from dictionary`, r.edu.includes(dicts[l].edu_kbtu_dates) && r.edu.includes(dicts[l].edu_school_note), `${dicts[l].edu_kbtu_dates} | ${dicts[l].edu_school_note}`);
         const [g3, g4, g5] = r.groups;
         t.check(`${l}: three semester groups`, r.groups.length === 3, `${r.groups.length} groups`);
         if (r.groups.length === 3) {
@@ -435,9 +459,15 @@ const tests = [
     expected: 'activities mention ICPC and Decentrathon (5.0, 6.0); every project link is https://github.com/DiasTursynbek/… with rel noopener; Radiogram has no link',
     async run(t) {
       const { page } = t;
+      await page.goto(`${BASE}/`);
+      const dicts = await page.eval(loadDicts);
       for (const l of LANGS) {
         await openLang(page, l);
         const a = await page.eval(() => document.getElementById('activities').textContent);
+        const missing = ['rette', 'tasker', 'activat', 'tutor']
+          .flatMap((x) => [`exp_${x}_t`, `exp_${x}_d`])
+          .filter((k) => !a.includes(dicts[l][k]));
+        t.check(`${l}: four experience titles and dates`, missing.length === 0, missing.length ? `missing ${missing.join(', ')}` : '4 titles + 4 dates');
         t.check(`${l}: ICPC`, /ICPC/.test(a), '');
         t.check(`${l}: Decentrathon 5.0 and 6.0`, /Decentrathon 5\.0/.test(a) && /Decentrathon 6\.0/.test(a), '');
         t.check(`${l}: Tech Orda`, /Tech Orda/.test(a), '');
@@ -622,18 +652,33 @@ const tests = [
   },
   {
     id: 'B-13', ac: 'extra (visibility)', category: 'robustness',
-    expected: 'without scrolling, every data-section element has computed opacity 1 and visibility visible',
+    expected: 'sections are never at opacity 0 while loading; after 2.5 s (longer than the 1.5 s reveal fallback) without scrolling every data-section has opacity 1, visibility visible and transform none',
     async run(t) {
       const { page } = t;
-      await openLang(page, 'en');
-      await sleep(1500); // let a 0.5 s reveal transition finish for sections that are already in view
+      await page.goto(`${BASE}/?lang=en`);
+      // Before any waiting: sample for ~1 s; no section may ever be fully transparent.
+      const early = await page.eval(async (sections) => {
+        const minOpacity = Object.fromEntries(sections.map((s) => [s, 1]));
+        for (let i = 0; i < 20; i++) {
+          for (const s of sections) {
+            const el = document.querySelector(`[data-section="${s}"]`);
+            minOpacity[s] = Math.min(minOpacity[s], parseFloat(getComputedStyle(el).opacity));
+          }
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        return minOpacity;
+      }, SECTIONS);
+      const hidden = Object.entries(early).filter(([, o]) => o === 0).map(([s]) => s);
+      t.check('sections never at opacity 0 before waiting', hidden.length === 0, hidden.length ? `opacity 0: ${hidden.join(', ')}` : '8 sections, min opacity > 0');
+      await langReady(page, 'en');
+      await sleep(2500); // longer than the 1.5 s reveal fallback and the 0.5 s transition
       const r = await page.eval((sections) => sections.map((s) => {
         const cs = getComputedStyle(document.querySelector(`[data-section="${s}"]`));
-        return { s, opacity: cs.opacity, visibility: cs.visibility, scrollY: window.scrollY };
+        return { s, opacity: cs.opacity, visibility: cs.visibility, transform: cs.transform, scrollY: window.scrollY };
       }), SECTIONS);
-      const bad = r.filter((x) => x.opacity !== '1' || x.visibility !== 'visible');
-      t.check('sections visible without scrolling', bad.length === 0,
-        bad.length ? `${bad.length} not fully visible: ${bad.map((x) => `${x.s} opacity=${x.opacity}`).join(', ')}` : '8 sections opacity 1, visibility visible');
+      const bad = r.filter((x) => x.opacity !== '1' || x.visibility !== 'visible' || x.transform !== 'none');
+      t.check('sections fully shown after 2.5 s without scrolling', bad.length === 0,
+        bad.length ? `${bad.length} not fully shown: ${bad.map((x) => `${x.s} opacity=${x.opacity} visibility=${x.visibility} transform=${x.transform}`).join(', ')}` : '8 sections opacity 1, visibility visible, transform none');
     },
   },
   {

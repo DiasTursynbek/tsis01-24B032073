@@ -1,0 +1,4 @@
+## mutation A: third-party script added to index.html
+S-03 FAIL src/index.html:12 third-party resource https://cdn.example.com/x.js
+## mutation B: unused key zz_unused in all dictionaries
+S-01 FAIL dictionary keys used neither by index.html nor by main.js [zz_unused]

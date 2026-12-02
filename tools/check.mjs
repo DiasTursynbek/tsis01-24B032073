@@ -10,12 +10,13 @@ const SRC = path.join(ROOT, 'src');
 const DOCS = path.join(ROOT, 'docs');
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
-function walk(dir) {
+function walk(dir, skip = new Set()) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walk(full));
+    if (entry.isDirectory()) out.push(...walk(full, skip));
     else if (entry.isFile()) out.push(full);
   }
   return out;
@@ -85,6 +86,14 @@ run('S-01', () => {
   }
   const unknown = [...used].filter((k) => !(k in dicts.en));
   if (unknown.length) problems.push(`keys used in index.html but not in en.json [${unknown.join(', ')}]`);
+  // Keys that main.js reads (meta_*, filter_*, notice_*) are allowed; everything else must be used by index.html.
+  const mainJsPath = path.join(SRC, 'js', 'main.js');
+  const mainJs = fs.existsSync(mainJsPath) ? read(mainJsPath) : '';
+  const ALLOWED_PREFIXES = ['meta_', 'filter_', 'notice_'];
+  const unusedKeys = en.filter((k) => !used.has(k)
+    && !ALLOWED_PREFIXES.some((p) => k.startsWith(p))
+    && !new RegExp(`\\b${k}\\b`).test(mainJs));
+  if (unusedKeys.length) problems.push(`dictionary keys used neither by index.html nor by main.js [${unusedKeys.join(', ')}]`);
   return { problems, info: `${en.length} keys in each of kk/ru/en, ${used.size} keys used in index.html` };
 });
 
@@ -122,6 +131,37 @@ run('S-03', () => {
     }
     for (const m of text.matchAll(/http:\/\//gi)) problems.push(`${rel(f)}:${lineOf(text, m.index)} contains http://`);
   }
+  // Third-party resources: nothing external may be loaded by src/.
+  const isExternal = (v) => /^\s*(?:https?:)?\/\//i.test(v);
+  const ALLOWED_LINKS = [
+    /^https:\/\/github\.com\/DiasTursynbek(?:[/?#]|$)/,
+    /^https:\/\/www\.linkedin\.com\/in\/dias-tursynbek-0a5185383(?:[/?#]|$)/,
+  ];
+  const RESOURCE_TAGS = /<(?:script|link|img|iframe|source|video|audio|embed|object|input|image|use|track)\b[^>]*>/gi;
+  const RESOURCE_ATTRS = /\b(?:src|href|srcset|data|poster|xlink:href)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+  for (const f of files) {
+    const text = read(f);
+    const ext = path.extname(f).toLowerCase();
+    if (['.html', '.htm', '.svg'].includes(ext)) {
+      for (const tm of text.matchAll(RESOURCE_TAGS)) {
+        for (const am of tm[0].matchAll(RESOURCE_ATTRS)) {
+          const value = am[1] ?? am[2] ?? '';
+          const urls = /srcset/i.test(am[0]) ? value.split(',').map((s) => s.trim().split(/\s+/)[0]) : [value];
+          for (const u of urls) {
+            if (isExternal(u)) problems.push(`${rel(f)}:${lineOf(text, tm.index)} third-party resource ${u}`);
+          }
+        }
+      }
+    }
+    if (['.html', '.htm', '.svg', '.css'].includes(ext)) {
+      for (const m of text.matchAll(/url\(\s*["']?\s*((?:https?:)?\/\/[^)"'\s]*)/gi)) {
+        problems.push(`${rel(f)}:${lineOf(text, m.index)} third-party CSS url() ${m[1]}`);
+      }
+      for (const m of text.matchAll(/@import\s+(?:url\(\s*)?["']?\s*((?:https?:)?\/\/[^)"'\s;]*)/gi)) {
+        problems.push(`${rel(f)}:${lineOf(text, m.index)} third-party @import ${m[1]}`);
+      }
+    }
+  }
   let links = 0;
   for (const f of files.filter((x) => /\.html?$/i.test(x))) {
     const text = read(f);
@@ -129,6 +169,9 @@ run('S-03', () => {
       const tag = m[0];
       const href = (tag.match(/\bhref\s*=\s*["']([^"']*)["']/i) || [])[1] || '';
       const external = /^(https?:)?\/\//i.test(href);
+      if (external && !ALLOWED_LINKS.some((re) => re.test(href))) {
+        problems.push(`${rel(f)}:${lineOf(text, m.index)} external link not on the allow-list (${href})`);
+      }
       const blank = /\btarget\s*=\s*["']_blank["']/i.test(tag);
       if (external) links++;
       if (blank) {
@@ -143,13 +186,23 @@ run('S-03', () => {
 // ---------- S-04 privacy scan ----------
 run('S-04', () => {
   const problems = [];
-  const files = [...walk(SRC), ...walk(DOCS)];
-  const IMG = /\.(jpe?g|png|webp|heic)$/i;
-  for (const f of walk(SRC)) if (IMG.test(f)) problems.push(`image file in src: ${rel(f)}`);
+  // The checker's own source contains the patterns as examples, so it is not scanned for them.
+  const files = walk(ROOT, new Set(['.git', 'node_modules'])).filter((f) => rel(f) !== 'tools/check.mjs');
+  // svg is allowed (icons). Screenshots generated as test evidence under docs/evidence are not scanned as photos.
+  const IMG = /\.(jpe?g|png|webp|heic|heif|gif|avif|bmp|tiff?)$/i;
+  for (const f of files) {
+    // Owner correction (review R-08): rendered diagrams and test screenshots in docs/ are documentation, not personal photos;
+    // any raster image elsewhere (especially src/) is still a failure.
+    if (IMG.test(f) && !rel(f).startsWith('docs/evidence/') && !rel(f).startsWith('docs/diagrams/') && !rel(f).startsWith('submission/')) problems.push(`image file: ${rel(f)}`);
+  }
 
   const rules = [
     ['e-mail address', /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g],
     ['phone number', /(?:\+7|\b8)[\s\-().]*\(?\d{3}\)?[\s\-.]*\d{3}[\s\-.]*\d{2}[\s\-.]*\d{2}\b/g],
+    // general international formats: +CC or 00CC prefix, or (123) 456-7890
+    ['international phone number', /(?<![\w/.])(?:\+|00)\d{1,3}[\s\-().]*\(?\d{2,4}\)?(?:[\s\-.]*\d{2,4}){2,4}(?!\d)/g],
+    ['bracketed phone number', /\(\d{3}\)[\s.-]*\d{3}[\s.-]*\d{4}\b/g],
+    ['embedded image data', new RegExp('data:' + 'image/[a-z0-9.+-]+[;,]', 'gi')],
     ['api key assignment', /\bapi[_-]?key\b["']?\s*[:=]/gi],
     ['secret assignment', /\b(?:client_)?secret\w*["']?\s*[:=]\s*["']?\S/gi],
     ['password assignment', /\bpassword["']?\s*[:=]/gi],
@@ -170,7 +223,7 @@ run('S-04', () => {
       }
     }
   }
-  return { problems, info: `${scanned} text files scanned in src/ and docs/` };
+  return { problems, info: `${scanned} text files scanned in the whole repository (without .git, node_modules)` };
 });
 
 // ---------- S-05 size ----------
